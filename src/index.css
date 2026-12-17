@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+:root {
+  /* Soft warm ivory / alabaster canvas (#fbfbf9) */
+  --canvas-bg: #fbfbf9;
+  --surface-card: #ffffff;
+  --surface-card-subtle: #f5f4f0;
+  --surface-card-elevated: #fcfbf9;
+
+  /* Oxford midnight navy typography (#0f172a) */
+  --navy-text: #0f172a;
+  --navy-muted: #475569;
+  --navy-faint: #64748b;
+
+  /* Silk neutral hairlines (rgba(15, 23, 42, 0.07)) */
+  --silk-hairline: rgba(15, 23, 42, 0.07);
+  --silk-hairline-strong: rgba(15, 23, 42, 0.14);
+  --silk-hairline-accent: rgba(139, 0, 0, 0.2);
+
+  /* Harvard crimson prestige accents (#8b0000) */
+  --crimson-prestige: #8b0000;
+  --crimson-hover: #700000;
+  --crimson-soft: rgba(139, 0, 0, 0.06);
+  --crimson-glow: rgba(139, 0, 0, 0.18);
+
+  /* Refined quantum azure accents (#0284c7) */
+  --azure-quantum: #0284c7;
+  --azure-quantum-soft: rgba(2, 132, 199, 0.08);
+  --azure-quantum-border: rgba(2, 132, 199, 0.25);
+  --azure-quantum-glow: rgba(2, 132, 199, 0.15);
+
+  /* Glassmorphism Header */
+  --header-glass: rgba(251, 251, 249, 0.94);
+  --header-border: rgba(15, 23, 42, 0.07);
+
+  /* Typography Families */
+  --font-headline: 'Bodoni Moda', Georgia, serif;
+  --font-body: 'Tenor Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-accent: 'Cinzel', serif;
+
+  /* Shadows */
+  --shadow-editorial: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+  --shadow-editorial-hover: 0 16px 36px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Celestial Dark Canvas Theme */
+.dark-theme {
+  --canvas-bg: #090d16;
+  --surface-card: #0f172a;
+  --surface-card-subtle: #131d35;
+  --surface-card-elevated: #16203c;
+
+  --navy-text: #f8fafc;
+  --navy-muted: #94a3b8;
+  --navy-faint: #64748b;
+
+  --silk-hairline: rgba(255, 255, 255, 0.09);
+  --silk-hairline-strong: rgba(255, 255, 255, 0.18);
+  --silk-hairline-accent: rgba(194, 56, 56, 0.35);
+
+  --crimson-prestige: #b91c1c;
+  --crimson-hover: #dc2626;
+  --crimson-soft: rgba(185, 28, 28, 0.16);
+  --crimson-glow: rgba(185, 28, 28, 0.35);
+
+  --azure-quantum: #38bdf8;
+  --azure-quantum-soft: rgba(56, 189, 248, 0.12);
+  --azure-quantum-border: rgba(56, 189, 248, 0.35);
+  --azure-quantum-glow: rgba(56, 189, 248, 0.25);
+
+  --header-glass: rgba(9, 13, 22, 0.94);
+  --header-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-editorial: 0 4px 24px -2px rgba(0, 0, 0, 0.5);
+  --shadow-editorial-hover: 0 16px 44px -4px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas-bg);
+  color: var(--navy-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Typography Utility Classes */
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Silk Hairline Borders */
+.border-silk {
+  border-color: var(--silk-hairline);
+}
+
+.border-silk-strong {
+  border-color: var(--silk-hairline-strong);
+}
+
+.border-azure {
+  border-color: var(--azure-quantum-border);
+}
+
+/* Glassmorphism Classes */
+.glass-header {
+  background-color: var(--header-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--silk-hairline);
+}
+
+.dark-theme .glass-panel {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Editorial Buttons with Uniform 36px Height */
+.btn-primary-36 {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: var(--crimson-prestige);
+  color: #ffffff;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(139, 0, 0, 0.2);
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary-36:hover {
+  background-color: var(--crimson-hover);
+  box-shadow: 0 4px 12px var(--crimson-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-36 {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background-color: transparent;
+  color: var(--navy-text);
+  border: 1px solid var(--silk-hairline-strong);
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-secondary-36:hover {
+  background-color: var(--surface-card-subtle);
+  border-color: var(--azure-quantum);
+  color: var(--azure-quantum);
+}
+
+.btn-developer-36 {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--azure-quantum);
+  background: var(--azure-quantum-soft);
+  border: 1px solid var(--azure-quantum-border);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-developer-36:hover {
+  background: rgba(2, 132, 199, 0.14);
+  box-shadow: 0 0 12px var(--azure-quantum-glow);
+}
+
+/* Hero Glow Radial Diffusion: burgundy-to-azure */
+.hero-radial-diffusion {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  height: 500px;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 0, 0, 0.12) 0%,
+    rgba(2, 132, 199, 0.09) 45%,
+    rgba(251, 251, 249, 0) 75%
+  );
+  pointer-events: none;
+  filter: blur(50px);
+  z-index: 1;
+}
+
+.dark-theme .hero-radial-diffusion {
+  background: radial-gradient(
+    circle at center,
+    rgba(185, 28, 28, 0.22) 0%,
+    rgba(56, 189, 248, 0.16) 45%,
+    rgba(9, 13, 22, 0) 75%
+  );
+}
+
+/* 4D / 5D Motion Keyframes and Canvas Effects */
+@keyframes orbitalPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes laserSweep {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hudRotateClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hudRotateCounter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+.animate-hud-cw {
+  animation: hudRotateClockwise 30s linear infinite;
+}
+
+.animate-hud-ccw {
+  animation: hudRotateCounter 20s linear infinite;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 4px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson-prestige);
+}
